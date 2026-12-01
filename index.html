@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikhil John Thomas — Product Designer &amp; 3D Prototyper</title>
+  <meta
+    name="description"
+    content="Portfolio of Nikhil John Thomas — Product Design student at MIT-WPU School of Design. Structural packaging, industrial ergonomics, CAD die-lines, and UX systems."
+  />
+  <meta property="og:title" content="Nikhil John Thomas — Product Design Portfolio" />
+  <meta
+    property="og:description"
+    content="From flat CAD die-lines to folded form — DrySpill, Coolie Aid System, Volunteer Retention App, 21-Item Hexagonal Box, and WMNC Box Configurator."
+  />
+  <meta name="theme-color" content="#181816" />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181816'/%3E%3Cpolygon points='32,10 52,21 52,43 32,54 12,43 12,21' fill='%234b7042' stroke='%23e8a33d' stroke-width='3'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#app" class="skip-link">Skip to main content</a>
+
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="corner-brackets" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- 000–100 Editorial Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__top mono-tag">
+      <span>Nikhil John Thomas</span>
+      <span>MIT-WPU · Product Design</span>
+    </div>
+    <div class="preloader__center">
+      <div class="preloader__label">Selected Work<br />2023 — 2027</div>
+      <div class="preloader__counter" id="preloader-counter">000</div>
+    </div>
+    <div class="preloader__bottom mono-tag">
+      <span>Indore / Pune, India</span>
+      <span>Loading Die-Line Matrix</span>
+    </div>
+  </div>
+
+  <!-- Fixed Architectural Header -->
+  <header class="site-header">
+    <a href="#home" class="brand-link">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Nikhil John Thomas</span>
+    </a>
+
+    <div class="header-meta mono-tag">
+      <span>22.7196° N, 75.8577° E</span>
+      <span id="live-clock">--:--:-- IST</span>
+    </div>
+
+    <div class="header-actions">
+      <a href="#work" class="pill-btn">Work [06]</a>
+      <button
+        type="button"
+        class="pill-btn pill-btn--solid"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="big-menu"
+      >
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Big Menu Overlay -->
+  <div class="big-menu" id="big-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+    <div class="big-menu__top">
+      <span class="mono-tag">Nikhil John Thomas · Portfolio Index</span>
+      <button type="button" class="pill-btn pill-btn--solid" id="menu-close">Close ×</button>
+    </div>
+
+    <nav class="big-menu__nav" aria-label="Primary">
+      <a href="#home" class="big-menu__item">
+        <span class="big-menu__num">[01]</span>
+        <span class="big-menu__label">Home</span>
+      </a>
+      <a href="#work" class="big-menu__item">
+        <span class="big-menu__num">[02]</span>
+        <span class="big-menu__label">Work</span>
+      </a>
+      <a href="#about" class="big-menu__item">
+        <span class="big-menu__num">[03]</span>
+        <span class="big-menu__label">About</span>
+      </a>
+      <a href="#contact" class="big-menu__item">
+        <span class="big-menu__num">[04]</span>
+        <span class="big-menu__label">Contact</span>
+      </a>
+    </nav>
+
+    <div class="big-menu__footer">
+      <div class="big-menu__col">
+        <h3>Direct Contact</h3>
+        <a href="mailto:nikhil20051234@gmail.com">nikhil20051234@gmail.com</a>
+        <a href="tel:+917999339640">+91 79993 39640</a>
+      </div>
+      <div class="big-menu__col">
+        <h3>Disciplines</h3>
+        <p>Structural Packaging &amp; CAD Die-Lines</p>
+        <p>Product Design &amp; Prototyping</p>
+        <p>Exhibition UX &amp; Framer</p>
+      </div>
+      <div class="big-menu__col">
+        <h3>Availability</h3>
+        <p>MIT-WPU School of Design (2023–2027)</p>
+        <p style="color:var(--accent-amber);">Open for Product &amp; UX Internships</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Main View Outlet -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner mono-tag">
+      <span>© 2026 Nikhil John Thomas</span>
+      <span>Product Design · Indore &amp; Pune, India</span>
+      <a href="#contact" style="color:var(--accent-amber);">nikhil20051234@gmail.com</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
