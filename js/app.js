@@ -1,5 +1,6 @@
 import { PROFILE, DISCIPLINES, PROJECTS, SKILLS, EDUCATION, LEADERSHIP } from "./data.js";
 import { initFoldStage } from "./fold-hero.js";
+import { getProjectIllustration } from "./illustrations.js";
 
 const appEl = document.getElementById("app");
 const preloaderEl = document.getElementById("preloader");
@@ -24,88 +25,17 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function renderSchematicArt(type, compact = false) {
-  if (type === "interactive:hex-box") {
-    return `
-      <div class="schematic-thumb" aria-hidden="true">
-        <span class="mono-tag" style="color:var(--accent-amber);">CAD DIE-LINE · 21 ITEMS</span>
-        <svg viewBox="0 0 260 140" fill="none">
-          <polygon points="130,18 178,46 178,100 130,128 82,100 82,46" stroke="#e8a33d" stroke-width="1.8" fill="rgba(75,112,66,0.35)"/>
-          <polygon points="130,36 162,55 162,91 130,110 98,91 98,55" stroke="#e6e6d6" stroke-dasharray="4 3" stroke-width="1.2"/>
-          <line x1="130" y1="18" x2="130" y2="36" stroke="#e8a33d" stroke-dasharray="3 3"/>
-          <line x1="178" y1="46" x2="162" y2="55" stroke="#e8a33d" stroke-dasharray="3 3"/>
-          <line x1="178" y1="100" x2="162" y2="91" stroke="#e8a33d" stroke-dasharray="3 3"/>
-          <line x1="130" y1="128" x2="130" y2="110" stroke="#e8a33d" stroke-dasharray="3 3"/>
-          <line x1="82" y1="100" x2="98" y2="91" stroke="#e8a33d" stroke-dasharray="3 3"/>
-          <line x1="82" y1="46" x2="98" y2="55" stroke="#e8a33d" stroke-dasharray="3 3"/>
-          <circle cx="130" cy="73" r="8" fill="#e8a33d"/>
-        </svg>
-        ${compact ? "" : `<span class="mono-tag" style="color:var(--ink-light-muted);">AUTODESK FUSION · GREYBOARD</span>`}
-      </div>`;
-  }
-  if (type === "interactive:configurator") {
-    return `
-      <div class="schematic-thumb" aria-hidden="true">
-        <span class="mono-tag" style="color:var(--accent-amber);">WMNC EXPO · INTERACTIVE UX</span>
-        <svg viewBox="0 0 260 140" fill="none">
-          <rect x="24" y="20" width="212" height="102" rx="8" stroke="#e6e6d6" stroke-opacity="0.35"/>
-          <rect x="38" y="36" width="94" height="70" rx="4" fill="rgba(75,112,66,0.38)" stroke="#e8a33d"/>
-          <polygon points="85,48 106,60 106,82 85,94 64,82 64,60" stroke="#e6e6d6" stroke-width="1.5"/>
-          <rect x="148" y="40" width="70" height="12" rx="6" fill="#e6e6d6" fill-opacity="0.8"/>
-          <rect x="148" y="62" width="54" height="10" rx="5" fill="#e8a33d" fill-opacity="0.7"/>
-          <rect x="148" y="82" width="66" height="10" rx="5" fill="#4b7042"/>
-        </svg>
-        ${compact ? "" : `<span class="mono-tag" style="color:var(--ink-light-muted);">V0 · FRAMER CONFIGURATOR</span>`}
-      </div>`;
-  }
-  return `
-    <div class="schematic-thumb" aria-hidden="true">
-      <span class="mono-tag" style="color:var(--accent-amber);">SPATIAL RENDER · SKETCHUP</span>
-      <svg viewBox="0 0 260 140" fill="none">
-        <path d="M40 96 L130 46 L220 96 L130 128 Z" fill="rgba(230,230,214,0.08)" stroke="#e6e6d6" stroke-opacity="0.45"/>
-        <path d="M40 96 L40 44 L130 14 L130 46" stroke="#e8a33d" stroke-width="1.4"/>
-        <path d="M130 14 L220 44 L220 96" stroke="#e6e6d6" stroke-opacity="0.65"/>
-        <rect x="74" y="54" width="32" height="36" stroke="#e8a33d" stroke-dasharray="3 3"/>
-        <line x1="150" y1="68" x2="195" y2="85" stroke="#4b7042" stroke-width="3"/>
-      </svg>
-      ${compact ? "" : `<span class="mono-tag" style="color:var(--ink-light-muted);">INTERIOR & ARCHITECTURAL VIZ</span>`}
-    </div>`;
+function renderSchematicArt(projectId) {
+  return getProjectIllustration(projectId, "card");
 }
 
 function renderOrbitNodeVisual(project) {
-  if (!project.cover.startsWith("interactive:")) {
-    return `<img src="${project.cover}" alt="" />`;
-  }
-  if (project.cover === "interactive:hex-box") {
-    return `<div class="orbit-node__fallback" aria-hidden="true">
-      <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
-        <polygon points="32,8 54,20 54,44 32,56 10,44 10,20" stroke="#e8a33d" stroke-width="2.5" fill="rgba(230,230,214,0.1)"/>
-        <polygon points="32,18 44,25 44,39 32,46 20,39 20,25" stroke="#e6e6d6" stroke-dasharray="3 2" stroke-width="1.5"/>
-      </svg>
-    </div>`;
-  }
-  if (project.cover === "interactive:configurator") {
-    return `<div class="orbit-node__fallback" aria-hidden="true">
-      <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
-        <rect x="10" y="14" width="44" height="36" rx="5" stroke="#e6e6d6" stroke-width="2"/>
-        <rect x="16" y="22" width="16" height="20" rx="2" stroke="#e8a33d" stroke-width="2"/>
-        <line x1="38" y1="25" x2="48" y2="25" stroke="#e6e6d6" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="38" y1="33" x2="46" y2="33" stroke="#e8a33d" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-    </div>`;
-  }
-  return `<div class="orbit-node__fallback" aria-hidden="true">
-    <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
-      <path d="M12 42 L32 28 L52 42 L32 54 Z" stroke="#e6e6d6" stroke-width="2" fill="rgba(230,230,214,0.08)"/>
-      <path d="M12 42 L12 22 L32 10 L32 28" stroke="#e8a33d" stroke-width="2"/>
-      <path d="M32 10 L52 22 L52 42" stroke="#e6e6d6" stroke-width="2"/>
-    </svg>
-  </div>`;
+  return getProjectIllustration(project.id, "orbit");
 }
 
-function renderCardMedia(project) {
-  if (project.cover.startsWith("interactive:")) {
-    return `<div class="project-card__media">${renderSchematicArt(project.cover)}</div>`;
+function renderCardMedia(project, useIllustration = false) {
+  if (useIllustration || project.cover.startsWith("interactive:")) {
+    return `<div class="project-card__media">${renderSchematicArt(project.id)}</div>`;
   }
   if (project.isPortraitMockup) {
     return `
@@ -230,11 +160,7 @@ function renderHomeView() {
               aria-label="Open case study for ${escapeHtml(initialProject.title)}"
             >
               <div id="orbit-center-visual" style="position:absolute; inset:0;">
-                ${
-                  initialProject.cover.startsWith("interactive:")
-                    ? renderSchematicArt(initialProject.cover, true)
-                    : `<img class="orbit-center__img" src="${initialProject.cover}" alt="${escapeHtml(initialProject.title)}" />`
-                }
+                ${renderSchematicArt(initialProject.id)}
               </div>
               <div class="orbit-center__scrim">
                 <span class="mono-tag" id="orbit-center-tag" style="color:var(--accent-amber);">
@@ -295,11 +221,10 @@ function renderHomeView() {
           <a href="#work" class="pill-btn">View Archive & Filters →</a>
         </div>
         <div class="work-cards">
-          ${PROJECTS.slice(0, 4)
-            .map(
-              (p) => `
+          ${PROJECTS.map(
+            (p) => `
             <a class="project-card" href="#project/${p.id}">
-              ${renderCardMedia(p)}
+              ${renderCardMedia(p, true)}
               <div class="project-card__body">
                 <div class="project-card__meta mono-tag">
                   <span>[${p.index}] ${escapeHtml(p.disciplineLabel)}</span>
@@ -309,8 +234,7 @@ function renderHomeView() {
                 <p class="project-card__desc">${escapeHtml(p.subtitle)}</p>
               </div>
             </a>`
-            )
-            .join("")}
+          ).join("")}
         </div>
       </div>
     </section>
@@ -456,9 +380,7 @@ function renderHomeView() {
     if (nowText) nowText.textContent = `[${project.index}] ${project.title} — ${project.subtitle}`;
     if (centerBtn) centerBtn.setAttribute("aria-label", `Open case study for ${project.title}`);
     if (centerVisual) {
-      centerVisual.innerHTML = project.cover.startsWith("interactive:")
-        ? renderSchematicArt(project.cover, true)
-        : `<img class="orbit-center__img" src="${project.cover}" alt="${escapeHtml(project.title)}" />`;
+      centerVisual.innerHTML = renderSchematicArt(project.id);
     }
   };
 
@@ -680,12 +602,55 @@ function renderProjectView(projectId) {
                     (g) => `
                   <figure class="case-figure">
                     <div class="case-figure__img-wrap ${g.isPhone ? "case-figure__img-wrap--phone" : ""} ${g.cropTall ? "case-figure__img-wrap--crop" : ""}">
-                      <img src="${g.src}" alt="${escapeHtml(g.caption)}" loading="lazy" />
+                      <img src="${g.src}" alt="${escapeHtml(g.caption)}" style="${project.id === "hexagonal-festive-box" ? "width:100%; max-height:460px; object-fit:cover;" : ""}" />
                     </div>
                     <figcaption>${escapeHtml(g.caption)}</figcaption>
                   </figure>`
                   )
                   .join("")}
+                ${
+                  project.id === "hexagonal-festive-box"
+                    ? `<figure class="case-figure">
+                        <div class="case-figure__img-wrap" style="padding:24px; background:linear-gradient(145deg,#21251f,#151613); flex:1; flex-direction:column; gap:18px; justify-content:space-between;">
+                          <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+                            <span class="mono-tag" style="color:var(--accent-amber);">CAD Die-Line &amp; Glue Tab Spec</span>
+                            <span class="mono-tag" style="color:var(--ink-light-muted);">120° Hex · 60° Bond</span>
+                          </div>
+                          <svg viewBox="0 0 320 230" width="100%" style="max-height:240px;" aria-label="Unfolded hexagonal packaging die-line with six walls and angled glue flaps">
+                            <!-- Center hexagonal base -->
+                            <polygon points="160,72 197,93.5 197,136.5 160,158 123,136.5 123,93.5" fill="rgba(230,230,214,0.12)" stroke="#e8a33d" stroke-width="1.8" stroke-dasharray="4 3"/>
+                            <!-- 21-cell radial hint -->
+                            <circle cx="160" cy="115" r="14" fill="none" stroke="#e6e6d6" stroke-opacity="0.45"/>
+                            <text x="160" y="118" text-anchor="middle" fill="#e6e6d6" font-size="9" font-family="monospace">21 CELLS</text>
+                            <!-- Top-right & bottom-right walls + glue tabs -->
+                            <polygon points="160,72 197,93.5 224,48 187,26" fill="rgba(75,112,66,0.42)" stroke="#e6e6d6" stroke-width="1.3"/>
+                            <polygon points="197,93.5 224,48 238,59 211,99" fill="rgba(232,163,61,0.28)" stroke="#e8a33d" stroke-dasharray="3 2"/>
+                            <polygon points="197,93.5 197,136.5 249,136.5 249,93.5" fill="rgba(75,112,66,0.42)" stroke="#e6e6d6" stroke-width="1.3"/>
+                            <polygon points="197,136.5 249,136.5 242,150 206,149" fill="rgba(232,163,61,0.28)" stroke="#e8a33d" stroke-dasharray="3 2"/>
+                            <polygon points="197,136.5 160,158 187,204 224,182" fill="rgba(75,112,66,0.42)" stroke="#e6e6d6" stroke-width="1.3"/>
+                            <polygon points="160,158 187,204 173,210 152,172" fill="rgba(232,163,61,0.28)" stroke="#e8a33d" stroke-dasharray="3 2"/>
+                            <polygon points="160,158 123,136.5 96,182 133,204" fill="rgba(75,112,66,0.42)" stroke="#e6e6d6" stroke-width="1.3"/>
+                            <polygon points="123,136.5 96,182 82,171 109,131" fill="rgba(232,163,61,0.28)" stroke="#e8a33d" stroke-dasharray="3 2"/>
+                            <polygon points="123,136.5 123,93.5 71,93.5 71,136.5" fill="rgba(75,112,66,0.42)" stroke="#e6e6d6" stroke-width="1.3"/>
+                            <polygon points="123,93.5 71,93.5 78,80 114,81" fill="rgba(232,163,61,0.28)" stroke="#e8a33d" stroke-dasharray="3 2"/>
+                            <polygon points="123,93.5 160,72 133,26 96,48" fill="rgba(75,112,66,0.42)" stroke="#e6e6d6" stroke-width="1.3"/>
+                            <polygon points="160,72 133,26 147,20 168,58" fill="rgba(232,163,61,0.28)" stroke="#e8a33d" stroke-dasharray="3 2"/>
+                          </svg>
+                          <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:var(--text-xs);">
+                            <div style="padding:10px; border:1px solid var(--line-dark); border-radius:6px;">
+                              <div class="mono-tag" style="color:var(--accent-amber); font-size:10px;">01 · Score &amp; Tuck</div>
+                              <div class="text-muted">6 angled glue flaps bond flush inside adjacent tray walls at 60°.</div>
+                            </div>
+                            <div style="padding:10px; border:1px solid var(--line-dark); border-radius:6px;">
+                              <div class="mono-tag" style="color:var(--accent-amber); font-size:10px;">02 · 3D Slip-Over Lid</div>
+                              <div class="text-muted">Oversized (+5.5%) hexagonal cap + 6 downward skirt walls seal the tray.</div>
+                            </div>
+                          </div>
+                        </div>
+                        <figcaption>Production CAD die-line anatomy showing 60° tapered glue flaps, crease lines, and 3D telescoping lid geometry.</figcaption>
+                      </figure>`
+                    : ""
+                }
               </div>
             </section>`
           : ""
@@ -700,7 +665,7 @@ function renderProjectView(projectId) {
     interactiveMount.className = "fold-section";
     interactiveMount.style.borderRadius = "18px";
     interactiveMount.style.overflow = "hidden";
-    destroyInteractive = initFoldStage(interactiveMount, { size: 100 });
+    destroyInteractive = initFoldStage(interactiveMount, { size: 96, inlineMode: true });
   } else if (project.interactiveDemo === "box-configurator" && interactiveMount) {
     destroyInteractive = mountBoxConfigurator(interactiveMount);
   } else if (project.interactiveDemo === "spatial-wireframe" && interactiveMount) {
