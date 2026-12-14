@@ -1184,6 +1184,11 @@ a {
   object-position: center bottom;
 }
 
+.portrait-frame--tall img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
 /* Skills & Sketch Band */
 .skills-layout {
   display: grid;

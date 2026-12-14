@@ -1,6 +1,6 @@
-import { PROFILE, DISCIPLINES, PROJECTS, SKILLS, EDUCATION, LEADERSHIP } from "./data.js?v=3";
-import { initFoldStage } from "./fold-hero.js?v=3";
-import { getProjectIllustration } from "./illustrations.js?v=3";
+import { PROFILE, DISCIPLINES, PROJECTS, SKILLS, EDUCATION, LEADERSHIP } from "./data.js?v=4";
+import { initFoldStage } from "./fold-hero.js?v=4";
+import { getProjectIllustration } from "./illustrations.js?v=4";
 
 const appEl = document.getElementById("app");
 const preloaderEl = document.getElementById("preloader");

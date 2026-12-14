@@ -29,7 +29,7 @@ export const PROFILE = {
     heroBack: "assets/img/pdf_img_01_oid29_410x547.png",
     aboutFront: "assets/img/pdf_img_02_oid34_979x652.png",
     sketchWide: "assets/img/nikhil-sketch.png",
-    portraitDark: "assets/img/pdf_img_04_oid54_367x652.png",
+    portraitDark: "assets/img/about-nikhil.jpg",
     portraitOutline: "assets/img/pdf_img_05_oid55_367x652.png"
   }
 };
