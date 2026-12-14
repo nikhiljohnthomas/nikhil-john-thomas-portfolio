@@ -1,6 +1,6 @@
-import { PROFILE, DISCIPLINES, PROJECTS, SKILLS, EDUCATION, LEADERSHIP } from "./data.js";
-import { initFoldStage } from "./fold-hero.js";
-import { getProjectIllustration } from "./illustrations.js";
+import { PROFILE, DISCIPLINES, PROJECTS, SKILLS, EDUCATION, LEADERSHIP } from "./data.js?v=3";
+import { initFoldStage } from "./fold-hero.js?v=3";
+import { getProjectIllustration } from "./illustrations.js?v=3";
 
 const appEl = document.getElementById("app");
 const preloaderEl = document.getElementById("preloader");
@@ -830,7 +830,7 @@ function renderAboutView() {
             <a href="#contact" class="pill-btn">Get In Touch</a>
           </div>
         </div>
-        <div class="portrait-frame" style="background:var(--bg-elevated); border-color:var(--line-dark);">
+        <div class="portrait-frame portrait-frame--tall" style="background:var(--bg-elevated); border-color:var(--line-dark);">
           <img src="${PROFILE.portraits.portraitDark}" alt="Portrait of Nikhil John Thomas" />
         </div>
       </div>

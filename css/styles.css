@@ -1164,16 +1164,24 @@ a {
   overflow: hidden;
   background: var(--bg-paper-muted);
   border: 1px solid var(--line-light);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
 
+.portrait-frame--tall {
+  aspect-ratio: 3 / 4;
+  max-width: 360px;
+  width: 100%;
+  margin-inline: auto;
+}
+
 .portrait-frame img {
-  max-height: 96%;
-  width: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  object-position: center bottom;
 }
 
 /* Skills & Sketch Band */
@@ -1186,7 +1194,7 @@ a {
 
 @media (min-width: 960px) {
   .skills-layout {
-    grid-template-columns: 1fr 340px 1fr;
+    grid-template-columns: 1fr minmax(300px, 420px) 1fr;
   }
 }
 
@@ -1210,15 +1218,21 @@ a {
 .sketch-card {
   background: var(--bg-paper);
   border-radius: var(--radius-lg);
-  padding: 16px 16px 0;
+  padding: 20px 20px 0;
   overflow: hidden;
   display: flex;
+  align-items: flex-end;
   justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
 }
 
 .sketch-card img {
-  max-height: 320px;
-  object-fit: cover;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
   object-position: center bottom;
 }
 
